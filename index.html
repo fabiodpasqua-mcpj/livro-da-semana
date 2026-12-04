@@ -165,6 +165,9 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .hero{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:20px;border-radius:26px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px;min-height:0}
 .hero.hc{min-height:0}
 .hero:not(.hc){background:var(--card)}
+.hero.hc::after{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--card) 42%,transparent)}
+.hero .meta{color:color-mix(in srgb,var(--fg) 82%,transparent)}
+.hero .hlab{color:color-mix(in srgb,var(--fg) 70%,transparent)}
 .herobg{position:absolute;inset:-40px;z-index:-1;background-size:cover;background-position:center;filter:blur(30px) saturate(1.3);opacity:.5}
 .hero .book h2{font:700 23px/1.2 var(--body)}
 .hero .cover{width:96px}
@@ -174,11 +177,13 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .card,.sec{background:var(--card);border-radius:26px;padding:18px;box-shadow:var(--sh);border-top:0;display:flex;flex-direction:column;gap:12px}
 .sec h4{font:500 12px/1.3 var(--body);letter-spacing:2.4px;text-transform:uppercase;color:var(--brand);margin:0}
 .head h3{font:500 12px/1.3 var(--body);letter-spacing:2.4px;text-transform:uppercase;color:var(--brand)}
-.tile{border-radius:14px;height:70px;flex:1 0 52px;min-width:52px;border:0}
-.tile b{font:600 19px/1.1 var(--body)}
+.tile{border-radius:12px;height:62px;flex:1 0 40px;min-width:40px;border:0}
+.tile b{font:600 17px/1.1 var(--body)}
+.tile span{font-size:11px;white-space:nowrap}
+.tile i{top:4px;right:4px}
 .tile[aria-pressed="true"]{background:var(--cta);border:0}
 .tile[aria-pressed="true"] b,.tile[aria-pressed="true"] span,.tile[aria-pressed="true"] i{color:#fff}
-.strip{gap:6px}
+.strip{gap:5px;margin-inline:-2px;padding:2px}
 .task{border-top:1px solid var(--line);padding-top:14px}
 .ring{width:26px;height:26px;border-radius:50%;border-width:2px}
 .ring svg{width:13px;height:13px}
@@ -477,6 +482,7 @@ function render(){
   else if(d.status==="done"){cta.textContent="Desfazer esta leitura";cta.dataset.act="tick";cta.className="soft"}
   else{cta.textContent="Li até a página "+d.to;cta.dataset.act="tick"}
 }
+const nameNow=()=>{try{return localStorage.getItem("livro-nome")||""}catch(e){return""}};
 const themeNow=()=>{try{return localStorage.getItem("livro-tema")||"auto"}catch(e){return"auto"}};
 function setTheme(v){try{localStorage.setItem("livro-tema",v)}catch(e){}applyTheme()}
 function applyTheme(){const v=themeNow(),r=document.documentElement;if(v==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",v);
@@ -498,7 +504,8 @@ function greetHtml(p){
   if(p.finished)s="Livro concluído.";
   else if(p.notStarted)s="A leitura começa "+longLabel(p.dates[0])+".";
   else{const t=p.days[p.ai];s="Dia "+(p.ai+1)+" de "+p.n+". "+((t.status==="done"||t.status==="ahead"||t.status==="free")?"Leitura de hoje feita.":"Faltam "+pg(Math.max(0,t.to-Math.max(t.from-1,t.logged||0)))+" hoje.")}
-  return'<div class="greet"><h1>'+hi+'</h1><p>'+esc(s)+"</p></div>";
+  const nm=nameNow().trim().split(/\s+/)[0]||"";
+  return'<div class="greet"><h1>'+hi+(nm?", "+esc(nm):"")+'</h1><p>'+esc(s)+"</p></div>";
 }
 function installHtml(){
   if(standalone()||hideInstall())return"";
@@ -516,9 +523,9 @@ function footHtml(){
   const t=S.note||(S.local?"Seus livros ficam salvos só neste aparelho.":"Salvo na sua conta.");
   return'<section class="sec"><h4>Backup</h4><p class="note">Copie o backup de vez em quando e guarde numa nota. Ele também serve para passar seus livros para outro aparelho: copie num, cole no outro e toque em Restaurar.</p>'
    +'<div class="cvbtns" style="flex-direction:row;flex-wrap:wrap"><button class="btn2" type="button" data-act="bkcopy">Copiar backup</button><button class="btn2" type="button" data-act="bkrestore">Restaurar</button></div>'
-   +'<textarea id="bkText" rows="3" aria-label="Texto do backup" placeholder="Cole aqui o backup para restaurar" style="width:100%;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:10px 12px;font:13px/1.4 ui-monospace,monospace;color:inherit"></textarea>'
+   +'<textarea id="bkText"'+(S.bkOpen?"":" hidden")+' rows="3" aria-label="Texto do backup" placeholder="Cole aqui o backup para restaurar" style="width:100%;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:10px 12px;font:13px/1.4 ui-monospace,monospace;color:inherit"></textarea>'
    +'<p class="note" id="bkMsg" aria-live="polite">'+esc(S.bkMsg||"")+'</p></section>'
-   +'<section class="sec"><h4>Aparência</h4><div class="years" role="group" aria-label="Tema">'+[["auto","Automático"],["light","Claro"],["dark","Escuro"]].map(([v,l])=>'<button class="year" type="button" data-act="theme" data-v="'+v+'" aria-pressed="'+(themeNow()===v)+'">'+l+"</button>").join("")+'</div><p class="note">Automático segue o tema do aparelho.</p></section><p class="foot">'+esc(t)+"</p>";
+   +'<section class="sec"><h4>Aparência</h4><div class="f"><label for="userName">Seu nome</label><input id="userName" autocomplete="given-name" placeholder="Aparece na saudação" value="'+esc(nameNow())+'"></div><div class="years" role="group" aria-label="Tema">'+[["auto","Automático"],["light","Claro"],["dark","Escuro"]].map(([v,l])=>'<button class="year" type="button" data-act="theme" data-v="'+v+'" aria-pressed="'+(themeNow()===v)+'">'+l+"</button>").join("")+'</div><p class="note">Automático segue o tema do aparelho.</p></section><p class="foot">'+esc(t)+"</p>";
 }
 
 function currentBook(){return S.books.find(x=>x.id===S.sel)}
@@ -552,15 +559,16 @@ document.addEventListener("click",e=>{
   else if(a==="theme"){setTheme(t.dataset.v);render()}
   else if(a==="bkcopy"){
     const txt=JSON.stringify({app:"livro-da-semana",v:1,books:S.books}),ta=$("bkText"),msg=$("bkMsg");ta.value=txt;
-    const man=()=>{ta.focus();ta.select();msg.textContent="Texto selecionado. Toque e segure para copiar."};
+    const man=()=>{S.bkOpen=true;ta.hidden=false;ta.focus();ta.select();msg.textContent="Texto selecionado. Toque e segure para copiar."};
     try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent="Backup copiado. Cole numa nota e guarde."},man)}catch(err){man()}
   }
   else if(a==="bkrestore"){
     const ta=$("bkText"),msg=$("bkMsg");let d;
+    if(ta.hidden||!ta.value.trim()){S.bkOpen=true;ta.hidden=false;ta.focus();msg.textContent="Cole o backup aqui e toque em Restaurar de novo.";return}
     try{d=JSON.parse(ta.value.trim())}catch(err){d=null}
     const list=Array.isArray(d)?d:d&&Array.isArray(d.books)?d.books:null;
     if(!list||!list.every(x=>x&&x.id&&x.title&&x.lastPage&&x.startDate)){msg.textContent="Esse texto não é um backup válido do Livro da Semana.";return}
-    S.books=list;cache();S.sel=null;S.day=null;S.bkMsg=list.length+(list.length===1?" livro restaurado.":" livros restaurados.");render();S.bkMsg="";
+    S.books=list;cache();S.sel=null;S.day=null;S.bkOpen=false;S.bkMsg=list.length+(list.length===1?" livro restaurado.":" livros restaurados.");render();S.bkMsg="";
   }
   else if(a==="extend"){const n=clone(b);n.days=(n.days||7)+3;S.day=today;update(n)}
   else if(a==="tick"){
@@ -571,6 +579,7 @@ document.addEventListener("click",e=>{
   }
 });
 document.addEventListener("change",e=>{
+  if(e.target.id==="userName"){try{localStorage.setItem("livro-nome",e.target.value.trim())}catch(err){}render();return}
   if(e.target.id!=="bookNote")return;
   const n=clone(currentBook());n.note=e.target.value;update(n);
 });
