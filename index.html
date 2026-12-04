@@ -11,26 +11,26 @@
 <title>Livro da Semana</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
-<style>@font-face{font-family:Figtree;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Literata;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/literata-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Literata;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/literata-latin-600-normal.woff2) format('woff2')}
+<style>@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lexend-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/lexend-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lexend-latin-700-normal.woff2) format('woff2')}
 /* Layout: one phone column built like the reading-plan app: day strip, today's task, one fixed action, then a shelf of finished books. */
 :root{
   color-scheme:dark;
-  --bg:#131416;--surface:#222327;--raise:#2c2d32;--fg:#f2f0ec;--muted:#a3a2a6;--line:#3b3c42;
-  --cta:#9cc7ad;--cta-fg:#0f2219;--brand:#9cc7ad;--brand-soft:#1d2b24;--wood:#5a4636;--done:#9cc7ad;--warn:#e8b36a;
+  --bg:#050806;--card:#0f1512;--surface:#17201b;--raise:#1e2923;--fg:#eef3ef;--muted:#98a69d;--line:#24302a;
+  --cta:#2f7551;--cta-fg:#ffffff;--brand:#9cc7ad;--brand-soft:#122019;--wood:#5a4636;--done:#9cc7ad;--warn:#e8b36a;--hero:#2f7551;--sh:0 0 0 1px rgba(255,255,255,.06);
   --sp1:#7f9a8c;--sp2:#b98a63;--sp3:#7d8bb0;--sp4:#ad7a86;--sp5:#a6a06a;--sp-fg:#141517;
-  --display:"Literata",Georgia,"Times New Roman",serif;
-  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Lexend",system-ui,sans-serif;
+  --body:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
   color-scheme:light;
-  --bg:#f5f5f3;--surface:#e8e8e5;--raise:#dddddb;--fg:#17181a;--muted:#5f5f63;--line:#c9c9c6;
-  --cta:#2f7551;--cta-fg:#f5f5f3;--brand:#2f7551;--brand-soft:#dfece4;--wood:#a88b6c;--done:#2f7551;--warn:#9a5d0c;
+  --bg:#f3f6f3;--card:#ffffff;--surface:#e7f2eb;--raise:#dcebe1;--fg:#132119;--muted:#5b6b62;--line:#e2eae4;
+  --cta:#2f7551;--cta-fg:#ffffff;--brand:#2f7551;--brand-soft:#e7f2eb;--wood:#b89572;--done:#2f7551;--warn:#8a4f05;--hero:#2f7551;--sh:0 8px 24px rgba(20,70,45,.08);
   --sp1:#6f8d7d;--sp2:#b0805a;--sp3:#6e7ea6;--sp4:#a56f7c;--sp5:#99935c;--sp-fg:#111214;
 }}
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#f5f5f3;--surface:#e8e8e5;--raise:#dddddb;--fg:#17181a;--muted:#5f5f63;--line:#c9c9c6;
-  --cta:#2f7551;--cta-fg:#f5f5f3;--brand:#2f7551;--brand-soft:#dfece4;--wood:#a88b6c;--done:#2f7551;--warn:#9a5d0c;
+  --bg:#f3f6f3;--card:#ffffff;--surface:#e7f2eb;--raise:#dcebe1;--fg:#132119;--muted:#5b6b62;--line:#e2eae4;
+  --cta:#2f7551;--cta-fg:#ffffff;--brand:#2f7551;--brand-soft:#e7f2eb;--wood:#b89572;--done:#2f7551;--warn:#8a4f05;--hero:#2f7551;--sh:0 8px 24px rgba(20,70,45,.08);
   --sp1:#6f8d7d;--sp2:#b0805a;--sp3:#6e7ea6;--sp4:#a56f7c;--sp5:#99935c;--sp-fg:#111214;
 }
 *{box-sizing:border-box}
@@ -151,6 +151,62 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .ios ol{margin:10px 0 16px;padding-left:22px;display:flex;flex-direction:column;gap:8px}
 .ios h3{margin:0;font:700 20px/1.2 var(--body)}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}.task.pop .ring,.task.pop .ring path,.burst{animation:none}.task.pop .ring path{stroke-dashoffset:0}}
+
+/* Visual Church Flow (dez/2026) */
+.wrap{gap:16px}
+.top{background:var(--card);border-radius:28px;padding:12px 10px 12px 12px;box-shadow:var(--sh);gap:9px}
+.top .mark{width:46px;height:46px;border-radius:13px;background:var(--cta);color:#fff}
+.top .mark svg{width:30px;height:30px}
+.tn{flex:1;min-width:0}.tn b{display:block;font:600 15.5px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn small{display:block;font-size:12.5px;font-weight:500;color:var(--done);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.instb{flex:none;border-radius:16px;padding:8px 11px;background:var(--cta);color:var(--cta-fg);font:600 13.5px var(--body)}
+.top .icon{margin-right:-4px;flex:none}
+.greet h1{font:700 30px/1.15 var(--body);margin:6px 0 0;color:var(--brand)}
+.greet p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:20px;border-radius:26px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px;min-height:0}
+.hero.hc{min-height:0}
+.hero:not(.hc){background:var(--card)}
+.herobg{position:absolute;inset:-40px;z-index:-1;background-size:cover;background-position:center;filter:blur(30px) saturate(1.3);opacity:.5}
+.hero .book h2{font:700 23px/1.2 var(--body)}
+.hero .cover{width:96px}
+.hlab{font:500 12px/1.3 var(--body);letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+.hero .bar{background:color-mix(in srgb,var(--fg) 14%,transparent)}.hero .bar i{background:var(--brand)}
+.hero .prog div.row{font-size:14px}
+.card,.sec{background:var(--card);border-radius:26px;padding:18px;box-shadow:var(--sh);border-top:0;display:flex;flex-direction:column;gap:12px}
+.sec h4{font:500 12px/1.3 var(--body);letter-spacing:2.4px;text-transform:uppercase;color:var(--brand);margin:0}
+.head h3{font:500 12px/1.3 var(--body);letter-spacing:2.4px;text-transform:uppercase;color:var(--brand)}
+.tile{border-radius:14px;height:70px;flex:1 0 52px;min-width:52px;border:0}
+.tile b{font:600 19px/1.1 var(--body)}
+.tile[aria-pressed="true"]{background:var(--cta);border:0}
+.tile[aria-pressed="true"] b,.tile[aria-pressed="true"] span,.tile[aria-pressed="true"] i{color:#fff}
+.strip{gap:6px}
+.task{border-top:1px solid var(--line);padding-top:14px}
+.ring{width:26px;height:26px;border-radius:50%;border-width:2px}
+.ring svg{width:13px;height:13px}
+.task strong{font:700 24px/1.15 var(--body)}
+.task small{font-size:14px}
+.stop{margin-left:42px;flex-wrap:nowrap}
+.stop label{flex:1;min-width:0;font-size:14px}
+.num{width:72px;flex:none;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}
+.stop .btn2{flex:none}
+.btn2{border-radius:14px;background:var(--surface);color:var(--brand)}
+.err{margin-left:42px}
+.pill{font-weight:600;font-size:13px;border:0;padding:5px 12px;border-radius:12px;background:var(--surface);color:var(--brand)}
+.pill.warn{background:#33260b;color:#fcd34d}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pill.warn{background:#fef3c7;color:#92400e}}
+:root[data-theme="light"] .pill.warn{background:#fef3c7;color:#92400e}
+.pill.ok{background:var(--surface);color:var(--brand)}
+.dock{background:var(--bg);border-top:0;box-shadow:0 -10px 24px rgba(0,0,0,.06)}
+.dock button{background:var(--cta);color:var(--cta-fg);font-weight:600}
+.dock button.soft{background:var(--card);color:var(--brand);border:1.5px solid var(--line)}
+.year{border-radius:14px;border-color:var(--line);font-weight:500}
+.year[aria-pressed="true"]{background:var(--cta);color:#fff;border-color:var(--cta)}
+.total strong{font:700 26px/1.2 var(--body)}
+.f input,.rate textarea{background:var(--card);border-radius:14px}
+.calc{background:var(--card);border-radius:18px}
+.calc strong{font:700 24px/1.2 var(--body)}
+.primary{background:var(--cta);color:var(--cta-fg)}
+.ios{background:var(--card)}
+.empty h2{font:700 26px/1.2 var(--body);margin:0}
 </style>
 
 <main class="wrap" id="root"><p class="note">Carregando sua estante...</p></main>
@@ -356,10 +412,10 @@ function render(){
   if(!S.ready)return;
   const{open,done}=groups(today);
   let b=S.books.find(x=>x.id===S.sel)||open[0]||null;
-  const topbar='<div class="top"><h1><span class="mark" aria-hidden="true">'+GLASSES+'</span>Livro da Semana</h1><button class="icon" data-act="new" aria-label="Adicionar livro">'+PLUS+"</button></div>"+installHtml();
+  const topbar='<div class="top"><span class="mark" aria-hidden="true">'+GLASSES+'</span><div class="tn"><b>Livro da Semana</b><small>✓ '+(S.local?"Salvo no aparelho":"Salvo")+'</small></div>'+installBtn()+'<button class="icon" data-act="new" aria-label="Adicionar livro">'+PLUS+"</button></div>";
   if(!b){
     const lastDone=done[done.length-1];
-    root.innerHTML=topbar+'<div class="book"><h2>'+(lastDone?"Qual é o próximo livro?":"Qual é o livro desta semana?")+'</h2><p class="note">Coloque o nome e o número de páginas. O app divide a leitura em 7 dias e ajusta a meta se você atrasar.</p></div>'+shelfHtml(done)+footHtml();
+    root.innerHTML=topbar+'<div class="card empty"><h2>'+(lastDone?"Qual é o próximo livro?":"Qual é o livro desta semana?")+'</h2><p class="note">Coloque o nome e o número de páginas. O app divide a leitura em 7 dias e ajusta a meta se você atrasar.</p></div>'+shelfHtml(done)+footHtml();
     dock.hidden=false;$("cta").textContent="Adicionar livro";$("cta").dataset.act="new";$("cta").className="";
     return;
   }
@@ -398,17 +454,17 @@ function render(){
   const others=open.filter(x=>x.id!==b.id);
   const queue=others.length?'<section class="sec"><h4>Próximos livros</h4>'+others.map(x=>{const q=buildPlan(x,today);return'<button class="q" data-act="open" data-id="'+esc(x.id)+'"><span>'+esc(x.title)+"<small>"+longLabel(x.startDate)+", "+q.perDay+" págs. por dia</small></span>"+CHEV+"</button>"}).join("")+"</section>":"";
 
-  root.innerHTML=topbar
+  const progHtml='<div class="prog"><div class="row"><span>'+Math.max(0,p.read)+" de "+p.total+" páginas</span><span>"+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+  root.innerHTML=topbar+greetHtml(p)
    +'<div class="hero'+(b.cover?" hc":"")+'">'+(b.cover?'<div class="herobg" style="background-image:url(\''+esc(b.cover)+'\')"></div>':"")
-   +'<div class="book'+(b.cover?" hc":"")+'">'+(b.cover?'<img class="cover" alt="" src="'+esc(b.cover)+'">':"")+'<div class="bt"><h2>'+esc(b.title)+'</h2><div class="meta">'
+   +'<div class="hlab">'+(p.finished?"Livro lido":"Livro da semana")+'</div><div class="book'+(b.cover?" hc":"")+'">'+(b.cover?'<img class="cover" alt="" src="'+esc(b.cover)+'">':"")+'<div class="bt"><h2>'+esc(b.title)+'</h2><div class="meta">'
    +(b.author?"<span>"+esc(b.author)+"</span>":"")+"<span>"+p.total+" páginas</span><span>"+(p.finished?"Lido em "+longLabel(p.finishDate):dayLabel(p.dates[0])+" a "+longLabel(p.dates[p.n-1]))+"</span>"
    +(b.example?'<span class="chip">Exemplo</span>':"")+'<button class="link" data-act="edit">Editar</button></div>'
-   +(b.example?'<p class="note">Este livro é só um exemplo. Ele some quando você adicionar o seu primeiro livro.</p>':"")+"</div></div></div>"
-   +(b.manual?rate:'<div class="strip" id="strip">'+tiles+"</div>"
+   +(b.example?'<p class="note">Este livro é só um exemplo. Ele some quando você adicionar o seu primeiro livro.</p>':"")+"</div></div>"+progHtml+"</div>"
+   +'<section class="card">'+(b.manual?rate:'<div class="strip" id="strip">'+tiles+"</div>"
    +'<div class="head"><h3>Dia '+(d.index+1)+" de "+p.n+'</h3><span class="pill '+pc+'">'+pt+"</span></div>"
    +(advice?'<p class="note'+(p.todayPages>p.perDay?" warn":"")+'">'+advice+"</p>":"")
-   +"<div>"+task+"</div>"+extend+rate)
-   +'<div class="prog"><div class="row"><span>'+Math.max(0,p.read)+" de "+p.total+" páginas</span><span>"+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'
+   +"<div>"+task+"</div>"+extend+rate)+"</section>"
    +queue+shelfHtml(done)+footHtml();
   const sel=root.querySelector('.tile[aria-pressed="true"]');
   if(sel){const st=$("strip");st.scrollLeft=sel.offsetLeft-st.offsetLeft-(st.clientWidth-sel.offsetWidth)/2}
@@ -432,6 +488,18 @@ const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platfor
 const hideInstall=()=>{try{return localStorage.getItem("livro-install-hide")==="1"}catch(e){return false}};
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;render()});
 addEventListener("appinstalled",()=>{deferredInstall=null;render()});
+function installBtn(){
+  if(window.AndroidApp||standalone()||hideInstall())return"";
+  return'<button class="instb" type="button" data-act="install">Instalar</button>';
+}
+function greetHtml(p){
+  const hr=new Date().getHours(),hi=hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
+  let s="";
+  if(p.finished)s="Livro concluído.";
+  else if(p.notStarted)s="A leitura começa "+longLabel(p.dates[0])+".";
+  else{const t=p.days[p.ai];s="Dia "+(p.ai+1)+" de "+p.n+". "+((t.status==="done"||t.status==="ahead"||t.status==="free")?"Leitura de hoje feita.":"Faltam "+pg(Math.max(0,t.to-Math.max(t.from-1,t.logged||0)))+" hoje.")}
+  return'<div class="greet"><h1>'+hi+'</h1><p>'+esc(s)+"</p></div>";
+}
 function installHtml(){
   if(standalone()||hideInstall())return"";
   return'<div class="install"><span class="mark" aria-hidden="true">'+GLASSES+'</span><p>Instale o app<small>Abre direto da tela inicial e funciona sem internet.</small></p><button class="btn2" type="button" data-act="install">Instalar</button><button class="x" type="button" data-act="installhide" aria-label="Fechar aviso">×</button></div>';
