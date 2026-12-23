@@ -789,5 +789,112 @@ document.addEventListener("visibilitychange",()=>{
 });
 </script>
 
+<script>
+(function(){
+const K="livro-timer",base=render;
+const get=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
+const set=v=>{try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch(e){}};
+let shown=null,msg="";
+const clock=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/60))+":"+pad(s%60)};
+const hm=m=>m<60?Math.max(1,Math.round(m))+" min":Math.floor(m/60)+" h "+pad(Math.round(m%60));
+const pace=()=>{let p=0,m=0;for(const b of S.books)for(const s of b.sessions||[]){p+=s.to-s.from+1;m+=s.min}return m?p/m:0};
+function html(b){
+  const today=todayISO(),p=buildPlan(b,today),t=get(),v=pace();
+  let h='<section class="sec" id="timerBox"><h4>Sessão de leitura</h4>';
+  if(t&&t.id===b.id){
+    h+='<div class="calc"><strong id="tClock">'+clock(Date.now()-t.at)+'</strong><span class="note">Começou na página '+t.from+'</span></div><div class="f"><label for="tPage">Parei na página</label><input id="tPage" type="number" inputmode="numeric"></div><div class="rate"><textarea id="tIdea" placeholder="Em uma frase: qual foi a ideia principal?"></textarea></div><button class="primary" data-x="stop">Salvar sessão</button><button class="danger" data-x="cancel">Cancelar</button>';
+  }else if(t){h+='<p class="note">Há um timer rodando em outro livro.</p><button class="danger" data-x="cancel">Cancelar aquele timer</button>'}
+  else if(!p.finished){h+='<button class="primary" data-x="start">Começar a ler</button>'}
+  if(v&&!p.finished){const d=p.days[p.ai],falta=(d.status==="pending"||d.status==="partial")?d.to-Math.max(d.from-1,d.logged||0):0;
+    h+='<p class="note">Seu ritmo: '+Math.round(v*60)+' páginas por hora.'+(falta>0?' Meta de hoje: cerca de '+hm(falta/v)+'.':'')+' Para terminar o livro: '+hm(p.left/v)+'.</p>'}
+  if(msg)h+='<p class="note warn">'+esc(msg)+'</p>';
+  const i=(b.sessions||[]).findIndex(s=>s.idea&&!s.rev&&diffDays(s.d,today)>=2);
+  if(i>=0){const s=b.sessions[i];h+='<p class="note">Revisão: o que você aprendeu nas páginas '+s.from+' a '+s.to+'?</p>'+(shown===b.id+i?'<div class="calc">'+esc(s.idea)+'</div><button class="btn2" data-x="rev" data-i="'+i+'">Revisado</button>':'<button class="btn2" data-x="show" data-i="'+i+'">Ver minha resposta</button>')}
+  return h+'</section>';
+}
+render=function(){
+  base();
+  const b=currentBook(),card=document.querySelector("#root section.card");
+  if(b&&card&&!b.manual)card.insertAdjacentHTML("afterend",html(b));
+};
+setInterval(()=>{const t=get(),c=$("tClock");if(t&&c)c.textContent=clock(Date.now()-t.at)},1000);
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-x]");if(!el)return;
+  const a=el.dataset.x,b=currentBook(),today=todayISO(),p=buildPlan(b,today);
+  msg="";
+  if(a==="start")set({id:b.id,at:Date.now(),from:Math.min(p.last,p.reached+1)});
+  else if(a==="cancel")set(null);
+  else if(a==="show")shown=b.id+el.dataset.i;
+  else if(a==="rev"){const n=clone(b);n.sessions[+el.dataset.i].rev=today;update(n);return}
+  else if(a==="stop"){
+    const t=get(),to=parseInt($("tPage").value,10),idea=$("tIdea").value.trim();
+    if(!(to>=t.from&&to<=p.last)){const m=el.parentNode.querySelector("#tPage");m.value="";m.placeholder="Entre "+t.from+" e "+p.last;return}
+    const n=clone(b),min=Math.max(1,(Date.now()-t.at)/60000);
+    (n.sessions=n.sessions||[]).push({d:today,min:Math.min(min,240),from:t.from,to,idea});
+    if(to>p.reached){n.log=n.log||{};n.log[p.anchor]=to}
+    set(null);update(n);return;
+  }
+  render();
+});
+if(S.ready)render();
+})();
+</script>
+
+<script>
+(function(){
+const base=render,D={t:"",p:"",q:""};let msg="",del="";
+const all=()=>S.books.flatMap(b=>(b.trechos||[]).map(x=>({b,x})));
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function list(b){
+  const q=norm(D.q.trim());
+  const L=q?all().filter(o=>norm(o.x.t+" "+o.b.title).includes(q)):(b.trechos||[]).map(x=>({b,x}));
+  return L.slice().reverse().map(o=>'<div class="calc" style="white-space:pre-wrap">'+esc(o.x.t)+'<div class="note">'+esc(o.b.title)+(o.x.p?' · pág. '+esc(o.x.p):'')+'</div>'+(o.b.id===b.id?'<button class="danger" data-h="del" data-id="'+o.x.id+'">'+(del===o.x.id?'Toque de novo para apagar':'Apagar')+'</button>':'')+'</div>').join("")||'<p class="note">Nenhum trecho.</p>';
+}
+render=function(){
+  base();
+  const b=currentBook(),card=document.querySelector("#root section.card");
+  if(!b||!card)return;
+  card.insertAdjacentHTML("afterend",'<section class="sec"><h4>Trechos</h4><div class="rate"><textarea id="hT" placeholder="Cole aqui o trecho">'+esc(D.t)+'</textarea></div><div class="f"><label for="hP">Página ou posição (opcional)</label><input id="hP" value="'+esc(D.p)+'"></div><button class="primary" data-h="add">Guardar trecho</button><button class="btn2" data-h="many">Guardar vários (separados por linha em branco)</button><div class="f"><label for="hF">Importar My Clippings.txt do Kindle</label><input id="hF" type="file" accept=".txt,text/plain"></div>'+(msg?'<p class="note warn">'+esc(msg)+'</p>':'')+'<div class="f"><label for="hQ">Buscar em todos os livros</label><input id="hQ" value="'+esc(D.q)+'"></div><div id="hL">'+list(b)+'</div></section>');
+};
+function add(n,t,p){
+  n.trechos=n.trechos||[];t=t.trim();
+  if(!t||n.trechos.some(x=>x.t===t))return 0;
+  n.trechos.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,p,d:todayISO()});return 1;
+}
+document.addEventListener("input",e=>{
+  const i=e.target.id;
+  if(i==="hT")D.t=e.target.value;
+  if(i==="hP")D.p=e.target.value;
+  if(i==="hQ"){D.q=e.target.value;$("hL").innerHTML=list(currentBook())}
+});
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-h]");if(!el)return;
+  const a=el.dataset.h,n=clone(currentBook());msg="";
+  if(a==="del"){
+    if(del!==el.dataset.id){del=el.dataset.id;render();return}
+    n.trechos=n.trechos.filter(x=>x.id!==del);del="";update(n);return;
+  }
+  const parts=a==="many"?D.t.split(/\n\s*\n/):[D.t];
+  const k=parts.reduce((s,t)=>s+add(n,t,D.p.trim()),0);
+  if(!k){msg="Nada novo para guardar.";render();return}
+  D.t=D.p="";msg=k+" trecho(s) guardado(s).";update(n);
+});
+document.addEventListener("change",async e=>{
+  if(e.target.id!=="hF"||!e.target.files[0])return;
+  const n=clone(currentBook()),txt=await e.target.files[0].text(),want=norm(n.title),found=new Set();let k=0;
+  for(const c of txt.split("==========")){
+    const l=c.replace(/\ufeff/g,"").trim().split(/\r?\n/);if(l.length<3)continue;
+    found.add(l[0]);
+    if(!norm(l[0]).includes(want))continue;
+    const m=l[1].match(/(?:page|página|location|posição)\s+([\d-]+)/i);
+    k+=add(n,l.slice(2).join("\n"),m?m[1]:"");
+  }
+  msg=k?k+" trecho(s) importado(s).":"Nada novo para este livro. No arquivo há: "+([...found].slice(0,8).join("; ")||"nenhum título");
+  if(k)update(n);else render();
+});
+if(S.ready)render();
+})();
+</script>
+
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body></html>
