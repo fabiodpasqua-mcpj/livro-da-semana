@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/entrelinhas-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/entrelinhas-apple.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Entrelinhas">
@@ -742,12 +742,12 @@ function cfgHtml(){
      +(r.on?'<div class="sw"><label for="rAt">Horário</label><input class="num" style="width:150px" id="rAt" type="time" value="'+pad(Math.floor(r.min/60))+":"+pad(r.min%60)+'"></div>'
        +(r.ok?'<p class="note">Só avisa se você ainda não registrou a leitura do dia.</p><button class="link" data-act="rtest" style="align-self:flex-start">Mandar um aviso de teste</button>'
          :'<p class="note warn">O Android está bloqueando os avisos deste app.</p><button class="btn2" data-act="rcfg">Liberar nos ajustes do Android</button>'):"")+"</section>":"")
-   +'<section class="sec"><h4>Backup</h4><p class="note">Guarda num arquivo os livros, as capas e os destaques. Salve no Google Drive ou em outro lugar fora deste celular. '+(last?"Último: "+longLabel(last)+".":"Você ainda não fez nenhum.")+'</p>'
+   +'<section class="sec"><h4>Backup</h4><p class="note">Guarda num arquivo os livros, as capas e os destaques. Salve no Google Drive ou em outro lugar fora deste aparelho. '+(last?"Último: "+longLabel(last)+".":"Você ainda não fez nenhum.")+'</p>'
    +'<button class="second" type="button" data-act="bksave">Salvar backup</button><label class="btn2 filebtn">Restaurar de um arquivo<input id="bkFile" type="file" accept=".json,application/json,text/plain" hidden></label>'
    +(S.rs?rsHtml():"")
    +'<details class="more"'+(S.bkOpen?" open":"")+'><summary>Restaurar de um texto copiado</summary><textarea id="bkText" rows="3" aria-label="Texto do backup" placeholder="Cole aqui o texto do backup"></textarea><button class="btn2" type="button" data-act="bktext">Ler o texto</button></details>'
    +'<p class="note" id="bkMsg" aria-live="polite"'+(S.bkMsg?"":" hidden")+">"+esc(S.bkMsg)+"</p>"+(S.undo?'<button class="link" data-act="rsundo" style="align-self:flex-start">Desfazer a restauração</button>':"")+"</section>"
-   +'<section class="sec"><h4>Aparência</h4><div class="f"><label for="userName">Seu nome</label><input id="userName" autocomplete="given-name" placeholder="Aparece na saudação" value="'+esc(nameNow())+'"></div><div class="years" role="group" aria-label="Tema">'+[["auto","Automático"],["light","Claro"],["dark","Escuro"]].map(([v,l])=>'<button class="year" type="button" data-act="theme" data-v="'+v+'" aria-pressed="'+(themeNow()===v)+'">'+l+"</button>").join("")+'</div><p class="note">Automático segue o tema do aparelho.</p></section><p class="foot">'+(S.local?"Seus livros ficam salvos só neste aparelho.":"Salvo na sua conta.")+" Versão 4.0</p>";
+   +'<section class="sec"><h4>Aparência</h4><div class="f"><label for="userName">Seu nome</label><input id="userName" autocomplete="given-name" placeholder="Aparece na saudação" value="'+esc(nameNow())+'"></div><div class="years" role="group" aria-label="Tema">'+[["auto","Automático"],["light","Claro"],["dark","Escuro"]].map(([v,l])=>'<button class="year" type="button" data-act="theme" data-v="'+v+'" aria-pressed="'+(themeNow()===v)+'">'+l+"</button>").join("")+'</div><p class="note">Automático segue o tema do aparelho.</p></section><p class="foot">'+(S.local?"Seus livros ficam salvos só neste aparelho.":"Salvo na sua conta.")+" Versão 4.0.1</p>";
 }
 function readBackup(txt){
   let d;try{d=JSON.parse(String(txt).replace(/^\ufeff/,"").trim())}catch(e){d=null}
