@@ -1,5 +1,5 @@
 /* Entrelinhas: abre sem internet e pega a versao nova sempre que ha rede */
-const VERSION = "entrelinhas-4-0-1";
+const VERSION = "entrelinhas-4-4";
 const COVERS = "capas";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/entrelinhas-192.png", "icons/entrelinhas-512.png", "icons/entrelinhas-apple.png",
   "fonts/lexend-latin-400-normal.woff2", "fonts/lexend-latin-500-normal.woff2", "fonts/lexend-latin-600-normal.woff2", "fonts/lexend-latin-700-normal.woff2"];
